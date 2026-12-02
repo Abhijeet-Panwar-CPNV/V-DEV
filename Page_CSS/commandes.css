@@ -27,7 +27,18 @@ body {
 }
 
 #recap{
+    border-radius: 5%;
+    margin:5%;
+    padding:3%;
+    width:30%; 
     background-color: #243C32;
+    color:white;
+    font-size: small;
+    max-height: 300px;
+}
+
+#recap div{
+    max-height: 15px;
 }
 
 .delete{
@@ -54,6 +65,18 @@ h2 {
     text-align:center;
     color:white;
     filter: brightness(150%);
+}
+
+#panier button {
+    max-height: 20px;
+    max-width: 20px;
+    border-radius: 50%;
+    border: none;
+    background-color: #F7F1E7;
+}
+
+ #panier button p{
+    margin: 0px;
 }
 
 .comm {

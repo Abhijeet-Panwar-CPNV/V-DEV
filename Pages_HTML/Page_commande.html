@@ -29,7 +29,7 @@ Page des commandes et des paniers
         <h2>A emporter . prête en 25 minutes . paiement au retrait</h2>
     </div>
 
-    <div>
+    <div style="display: flex;">
         <section id="panier">
             <div class="articles">
                 <h3>Votre panier (3 articles)</h3>
@@ -41,14 +41,16 @@ Page des commandes et des paniers
                 <img src="pizza.png" style="height: 50px;"></img>
                 <h4 style="width: 200px;">Pizza Margherita DOP</h4>
                 <p style="width: 200px;">CHF 19.00 / pièce</p>
-                <button class="button" onclick="plus(numpizza)">
-                <p>+</p>
-                </button>
-                <p>1</p>
-                <button class="button" onclick="minus(numpizza)">
-                <p>-</p>
-                </button>
-
+                <div style="display: flex; align-items: center;">
+                    <button class="button" onclick="plus(numpizza)">
+                    <p>+</p>
+                    </button>
+                    <p style="margin-right:10px; margin-left:10px;">1</p>
+                    <button class="button" onclick="minus(numpizza)">
+                    <p>-</p>
+                    </button>
+                </div>
+                <i class="fa-solid fa-trash-can delete"></i>
             </div>
 
                     <div class="articles">
@@ -62,7 +64,7 @@ Page des commandes et des paniers
                 <button class="button" onclick="minus(numpasta)">
                 <p>-</p>
                 </button>
-
+                <i class="fa-solid fa-trash-can delete"></i>
             </div>
 
                     <div class="articles">
@@ -76,26 +78,31 @@ Page des commandes et des paniers
                 <button class="button">
                 <p>-</p>
                 </button>
+                <i class="fa-solid fa-trash-can delete"></i>
             </div>
-
+            <p>Ajouter d'autres plats <i class="fa-solid fa-arrow-right"></i></p>
         </section>
 
         <section id="recap">
             <h3>Récapitulatif</h3>
+            <div style="display: flex;">
+                <h6>Sous-total (3 articles)</h6>
+                <h6><strong>54.00 chf</strong></h6>
+            </div>
+            <div style="display: flex;">
+                <h6>Retrait au restaurant</h6>
+                <h6><strong>gratuit</strong></h6>
+            </div>
+            <div style="display: flex;">
+                <h6>Total TTC</h6>
+                <h6><strong>54.00 CHF</strong></h6>
+            </div>
+            <h6><i class="fa-solid fa-clock"></i> Prête en 25 minutes environ</h6>
+            <h6><i class="fa-solid fa-location-dot"></i> Retrait : Rue du Lac 24, Yverdon</h6>
+            <button>Confirmer la commande <i class="fa-solid fa-arrow-right"></i></button>
+            <p>Paiment au retrait - Commande de démonstration</p>
         </section>
     </div>
     <footer>Le fouteurueueuueruerue</footer>
 </body>
 </html>
-
-<script>
-    let numpizza = 0;
-    let numpasta = 0;
-    let numtiramisu = 0;
-    function plus(num) {
-    document.getElementById("num").textContent = ++num;
-    }
-    function minus(num) {
-    document.getElementById("num").textContent = --num;
-    }
-</script>
