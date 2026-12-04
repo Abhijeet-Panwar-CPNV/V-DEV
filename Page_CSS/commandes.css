@@ -1,7 +1,221 @@
-header {
-    height: 50px;
-    background-color: #F7F1E7
+
+
+/* ==========================================
+
+   EN-TÊTE - BELLA VITA
+
+   ========================================== */
+ 
+/* Je crée l'en-tête de la page */
+
+.entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background-color: #f4efe6;
+    padding: 18px 5%;
+    width: 100%;
+    box-sizing: border-box;
 }
+ 
+/* Je règle le logo */
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #263b31;
+    flex-shrink: 0;
+}
+ 
+/* Je règle le nom du restaurant */
+
+.logo-nom {
+
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    white-space: nowrap;
+}
+ 
+/* Je règle le sous-titre du logo */
+
+.logo-sous-titre {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #b39563;
+    margin-top: 3px;
+    white-space: nowrap;
+}
+ 
+/* Je place les liens de navigation */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    flex-wrap: wrap;
+}
+ 
+/* Je règle les liens */
+
+.navigation a {
+
+    color: #263b31;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+}
+ 
+/* Je change la couleur au passage de la souris */
+
+.navigation a:hover {
+    color: #b39563;
+}
+ 
+/* Je souligne la page actuelle */
+
+.navigation a.actif {
+    color: #b39563;
+    border-bottom-color: #b39563;
+}
+ 
+/* Je place le panier et le bouton */
+
+.actions-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+ 
+/* Je crée le cercle du panier */
+
+.actions-header .panier {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: white;
+    color: #263b31;
+    text-decoration: none;
+}
+ 
+/* Je règle la taille de l'icône du panier */
+
+.actions-header .panier svg {
+    width: 19px;
+    height: 19px;
+    stroke: currentColor;
+}
+ 
+/* Je place le nombre d'articles sur le panier */
+
+.actions-header .nombre-panier {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #a4543b;
+    color: white;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: bold;
+}
+ 
+/* Je crée le bouton de réservation */
+
+.actions-header .bouton-header {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #263b31;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+ 
+/* Je change la couleur du bouton au survol */
+
+.actions-header .bouton-header:hover {
+    background-color: #365a47;
+    color: white;
+}
+ 
+/* ==========================================
+
+   RESPONSIVE - TABLETTE
+
+   ========================================== */
+ 
+@media (max-width: 1100px) {
+
+    .entete {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+ 
+    .navigation {
+        order: 3;
+        width: 100%;
+        gap: 20px;
+    }
+}
+ 
+/* ==========================================
+
+   RESPONSIVE - TÉLÉPHONE
+
+   ========================================== */
+ 
+@media (max-width: 600px) {
+
+    .entete {
+        padding: 15px 20px;
+        gap: 15px;
+    }
+ 
+    .logo-nom {
+        font-size: 23px;
+    }
+ 
+    .navigation {
+        gap: 12px;
+    }
+ 
+    .navigation a {
+        font-size: 10px;
+    }
+ 
+    .actions-header .bouton-header {
+        padding: 10px 14px;
+        font-size: 9px;
+    }
+}
+
 
 body {
     background-color:#F7F1E7;
@@ -24,6 +238,7 @@ body {
     padding:3%;
     width:50%; 
     background-color: white;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
 }
 
 #recap{
@@ -68,8 +283,8 @@ h2 {
 }
 
 #panier button {
-    max-height: 20px;
-    max-width: 20px;
+    height: 35px;
+    width: 35px;
     border-radius: 50%;
     border: none;
     background-color: #F7F1E7;
@@ -106,4 +321,187 @@ h2 {
  
 span {
     color:#A8844C;
+}
+
+/* ==========================================
+   PIED DE PAGE - BELLA VITA
+   ========================================== */
+ 
+/* Je crée le pied de page */
+.pied-page {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #263b31;
+    color: white;
+    padding: 65px 6% 25px;
+}
+ 
+/* Je place les quatre colonnes */
+.footer-contenu {
+    max-width: 1400px;
+    margin: 0 auto;
+ 
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr 1.5fr;
+    gap: 55px;
+    align-items: start;
+}
+ 
+/* Je règle le logo du footer */
+.footer-presentation h2 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    letter-spacing: 4px;
+    margin: 0;
+    color: white;
+}
+ 
+.footer-sous-titre {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #b39563;
+    margin: 5px 0 25px;
+}
+ 
+/* Je règle les titres des colonnes */
+.footer-colonne h3 {
+    color: #b39563;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 0 0 20px;
+}
+ 
+/* Je règle les textes */
+.footer-colonne p,
+.footer-colonne a {
+    color: #e5e5dc;
+    font-size: 12px;
+    line-height: 1.7;
+}
+ 
+.footer-colonne p {
+    margin: 0 0 10px;
+}
+ 
+/* Je règle les liens de navigation */
+.footer-colonne > a {
+    display: block;
+    text-decoration: none;
+    margin-bottom: 8px;
+}
+ 
+.footer-colonne > a:hover {
+    color: #b39563;
+}
+ 
+/* Je mets les jours en doré */
+.footer-colonne .jour {
+    color: #b39563;
+    margin-top: 12px;
+}
+ 
+/* Je place les icônes de contact */
+.footer-contact {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+ 
+.footer-contact svg {
+    width: 17px;
+    height: 17px;
+    color: #b39563;
+    flex-shrink: 0;
+}
+ 
+.footer-contact span {
+    color: #e5e5dc;
+    font-size: 12px;
+    line-height: 1.6;
+}
+ 
+/* Je crée les boutons des réseaux sociaux */
+.reseaux-sociaux {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+ 
+.reseaux-sociaux a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+ 
+    width: 38px;
+    height: 38px;
+    border: 1px solid #b39563;
+    border-radius: 50%;
+ 
+    color: #b39563;
+    text-decoration: none;
+}
+ 
+.reseaux-sociaux a svg {
+    width: 18px;
+    height: 18px;
+}
+ 
+.reseaux-sociaux a:hover {
+    background-color: #b39563;
+    color: #263b31;
+}
+ 
+/* Je crée la ligne du bas */
+.footer-bas {
+    max-width: 1400px;
+    margin: 45px auto 0;
+    padding-top: 25px;
+ 
+    border-top: 1px solid #52665a;
+ 
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+ 
+.footer-bas p {
+    font-size: 10px;
+    color: #deded6;
+    margin: 0;
+}
+ 
+.footer-bas p:last-child {
+    color: #b39563;
+}
+ 
+/* ==========================================
+   RESPONSIVE - TABLETTE
+   ========================================== */
+ 
+@media (max-width: 900px) {
+    .footer-contenu {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px;
+    }
+}
+ 
+/* ==========================================
+   RESPONSIVE - TÉLÉPHONE
+   ========================================== */
+ 
+@media (max-width: 600px) {
+ 
+    .pied-page {
+        padding: 40px 25px 20px;
+    }
+ 
+    .footer-contenu {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+ 
+    .footer-bas {
+        flex-direction: column;
+    }
 }

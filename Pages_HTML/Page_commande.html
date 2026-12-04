@@ -8,6 +8,8 @@ Page des commandes et des paniers
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="../Page_JS/resto.js"></script>
+    <!-- Je charge les icônes Lucide -->
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
     <link rel="stylesheet" type="text/css" href="../Page_CSS/commandes.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +18,45 @@ Page des commandes et des paniers
     <title>Page de commandes - Panier</title>
 </head>
 <body>
-    <header>Le headerrrerererererer</header>
+    <header>
+ <!-- En-tête du restaurant -->
+    <header class="entete">
+ 
+        <!-- Logo Bella Vita-->
+        <a href="Page_d'accueil.html" class="logo">
+            <span class="logo-nom">BELLA VITA</span>
+            <span class="logo-sous-titre">RITORANTE ITALIANO</span>
+        </a>
+ 
+         <!-- Menu de navigation -->
+    <nav class="navigation">
+        <a href="Page_d'accueil.html">Accueil</a>
+        <a href="Page_menu.html">La carte</a>
+ 
+        <!-- Page actuelle -->
+        <a href="Page_réservation.html" class="actif">
+            Réservation
+        </a>
+ 
+        <a href="Page_commande.html">Commander</a>
+        <a href="Page_equipe.html">Notre équipe</a>
+        <a href="Page_contact.html">Contact</a>
+    </nav>
+ 
+    <!-- Actions à droite -->
+    <div class="actions-header">
+ 
+        <!-- Icône du panier -->
+        <a href="Page_commande.html" class="panier"
+           aria-label="Voir le panier">
+            <i data-lucide="shopping-bag"></i>
+            <span class="nombre-panier">0</span>
+        </a>
+        <!-- Bouton de réservation -->
+        <a href="Page_réservation.html" class="bouton-header">
+            RÉSERVER UNE TABLE
+        </a>
+ </header>
 
 
     <div id="title">
@@ -33,7 +73,7 @@ Page des commandes et des paniers
         <section id="panier">
             <div class="articles">
                 <h3>Votre panier (3 articles)</h3>
-                <i class="fa-solid fa-trash-can delete"></i>
+                <i class="fa-solid fa-trash-can delete" style ="text-align: right;"></i>
                 <p class="delete">Vider le panier</p>
             </div>
 
@@ -42,43 +82,48 @@ Page des commandes et des paniers
                 <h4 style="width: 200px;">Pizza Margherita DOP</h4>
                 <p style="width: 200px;">CHF 19.00 / pièce</p>
                 <div style="display: flex; align-items: center;">
-                    <button class="button" onclick="plus(numpizza)">
+                    <button class="button">
                     <p>+</p>
                     </button>
-                    <p style="margin-right:10px; margin-left:10px;">1</p>
-                    <button class="button" onclick="minus(numpizza)">
+                    <p style="margin-right:10px; margin-left:10px; font-size: 14px;">1</p>
+                    <button class="button">
                     <p>-</p>
                     </button>
+                    <i class="fa-solid fa-trash-can delete" style="margin-left: 20px;"></i>
                 </div>
-                <i class="fa-solid fa-trash-can delete"></i>
+                
             </div>
 
                     <div class="articles">
                 <img src="pasta.png" style="height: 50px;"></img>
                 <h4 style="width: 200px;">Spaghetti alla carbonara</h4>
                 <p style="width: 200px;">CHF 24.00 / pièce</p>
-                <button class="button" onclick="plus(numpasta)">
-                <p>+</p>
-                </button>
-                <p>1</p>
-                <button class="button" onclick="minus(numpasta)">
-                <p>-</p>
-                </button>
-                <i class="fa-solid fa-trash-can delete"></i>
+                <div style="display: flex; align-items: center;">
+                    <button class="button">
+                    <p>+</p>
+                    </button>
+                    <p style="margin-right:10px; margin-left:10px;">1</p>
+                    <button class="button">
+                    <p>-</p>
+                    </button>
+                    <i class="fa-solid fa-trash-can delete" style="margin-left: 20px;"></i>
+                </div>
             </div>
 
                     <div class="articles">
                 <img src="tiramisu.png" style="height: 50px;"></img>
                 <h4 style="width: 200px;">Tiramisù dela casa</h4>
                 <p style="width: 200px;">CHF 11.00 / pièce</p>
-                <button class="button">
-                <p>+</p>
-                </button>
-                <p>2</p>
-                <button class="button">
-                <p>-</p>
-                </button>
-                <i class="fa-solid fa-trash-can delete"></i>
+                <div style="display: flex; align-items: center;">
+                    <button class="button">
+                    <p>+</p>
+                    </button>
+                    <p style="margin-right:10px; margin-left:10px;">1</p>
+                    <button class="button">
+                    <p>-</p>
+                    </button>
+                    <i class="fa-solid fa-trash-can delete" style="margin-left: 20px;"></i>
+                </div>
             </div>
             <p>Ajouter d'autres plats <i class="fa-solid fa-arrow-right"></i></p>
         </section>
@@ -103,6 +148,110 @@ Page des commandes et des paniers
             <p>Paiment au retrait - Commande de démonstration</p>
         </section>
     </div>
-    <footer>Le fouteurueueuueruerue</footer>
+        <!-- ==========================================
+     PIED DE PAGE - BELLA VITA
+     ========================================== -->
+ 
+<footer class="pied-page">
+ 
+    <div class="footer-contenu">
+ 
+        <!-- Présentation du restaurant -->
+<div class="footer-colonne footer-presentation">
+ 
+            <h2>BELLA VITA</h2>
+<p class="footer-sous-titre">RISTORANTE ITALIANO</p>
+ 
+            <p>
+                Une cuisine italienne de saison, préparée
+                chaque jour avec des produits frais
+                et des recettes de famille.
+</p>
+ 
+            <!-- Réseaux sociaux -->
+<div class="reseaux-sociaux">
+ 
+                <a href="#" aria-label="Instagram">
+<i data-lucide="instagram"></i>
+</a>
+ 
+                <a href="#" aria-label="Facebook">
+<i data-lucide="facebook"></i>
+</a>
+ 
+            </div>
+</div>
+ 
+        <!-- Navigation -->
+<div class="footer-colonne">
+ 
+            <h3>NAVIGATION</h3>
+ 
+            <a href="Page_d'accueil.html">Accueil</a>
+<a href="Page_menu.html">La carte</a>
+<a href="Page_réservation.html">Réservation</a>
+<a href="Page_commande.html">Commander</a>
+<a href="Page_equipe.html">Notre équipe</a>
+<a href="Page_contact.html">Contact</a>
+ 
+        </div>
+ 
+        <!-- Horaires -->
+<div class="footer-colonne">
+ 
+            <h3>HORAIRES</h3>
+ 
+            <p class="jour">Mardi – Vendredi</p>
+<p>11h30 – 14h00 · 18h30 – 22h30</p>
+ 
+            <p class="jour">Samedi – Dimanche</p>
+<p>12h00 – 22h30 (service continu)</p>
+ 
+            <p class="jour">Lundi : fermé</p>
+ 
+        </div>
+ 
+        <!-- Contact -->
+<div class="footer-colonne">
+ 
+            <h3>CONTACT</h3>
+ 
+            <div class="footer-contact">
+<i data-lucide="map-pin"></i>
+<span>Rue du Lac 24<br>1400 Yverdon-les-Bains</span>
+</div>
+ 
+            <div class="footer-contact">
+<i data-lucide="phone"></i>
+<span>+41 24 123 45 67</span>
+</div>
+ 
+            <div class="footer-contact">
+<i data-lucide="mail"></i>
+<span>bonjour@bellavita-ristorante.ch</span>
+</div>
+ 
+        </div>
+ 
+    </div>
+ 
+    <!-- Informations en bas du footer -->
+<div class="footer-bas">
+ 
+        <p>
+            © 2026 Bella Vita – Ristorante Italiano · Projet scolaire ICT-426
+</p>
+ 
+        <p>
+            Site de démonstration : aucune réservation ni commande réelle
+</p>
+ 
+    </div>
+ 
+</footer>
 </body>
 </html>
+ 
+<script>
+    lucide.createIcons();
+</script>
