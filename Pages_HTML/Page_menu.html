@@ -1,30 +1,573 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../Page_CSS/StyleMenu.css">
     <script src="../Page_JS/resto.js"></script>
-    <title>Page Menu</title>
+    <title>La carte | Bella Vita</title>
 </head>
 <body>
-    <nav class="navbar">
-        <a href="Page_d'accueil.html" class="font_style">Accueil</a>
-        <a href="Page_menu.html" class="font_style">La Carte</a>
-        <a href="Page_order.html" class="font_style">Order</a>
-        <a href="Page_contact.html" class="font_style">Contact</a>
-        <a href="Page_réservation.html" class="button_style">Faire une réservation</a>
-    </nav>
-    <div class="img_style">
-        <img src="../PizzaMenuBg.png" alt="Pizza Menu Background" class="img_style">
-        <div class="img_text">
-            <p class="font_style img_kicker">Ristorante Bella Vita</p>
-            <h1 class="font_h1">Notre Carte</h1>
-            <p class="font_style img_subtitle">Des recettes italiennes généreuses, préparées chaque jour avec des produits frais. Prix en CHF, TVA incluse.</p>
-            <div class="line"></div>
+    <header class="entete">
+        <a href="Page_d'accueil.html" class="logo">
+            <span class="logo-nom">BELLA VITA</span>
+            <span class="logo-sous-titre">RISTORANTE ITALIANO</span>
+        </a>
+
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="Page_d'accueil.html">Accueil</a>
+            <a href="Page_menu.html" class="actif" aria-current="page">La carte</a>
+            <a href="Page_réservation.html">Réservation</a>
+            <a href="Page_commande.html">Commander</a>
+            <a href="Page_equipe.html">Notre équipe</a>
+            <a href="Page_contact.html">Contact</a>
+        </nav>
+
+        <div class="actions-header">
+            <button class="panier" id="ouvrir-panier" type="button" aria-label="Voir le panier" aria-haspopup="dialog" aria-controls="dialog-panier">
+                <i data-lucide="shopping-bag"></i>
+                <span class="nombre-panier">0</span>
+            </button>
+            <a href="Page_réservation.html" class="bouton-header">
+                RÉSERVER UNE TABLE
+            </a>
         </div>
-    </div>
+    </header>
+
+    <main>
+        <section class="img_style" aria-labelledby="titre-carte">
+            <img src="../PizzaMenuBg.png" alt="Pizza italienne" class="img_style">
+            <div class="img_text">
+                <p class="font_style img_kicker">Ristorante Bella Vita</p>
+                <h1 class="font_h1" id="titre-carte">Notre Carte</h1>
+                <p class="font_style img_subtitle">
+                    Des recettes italiennes généreuses, préparées chaque jour avec
+                    des produits frais. Prix en CHF, TVA incluse.
+                </p>
+                <div class="line"></div>
+            </div>
+        </section>
+
+        <section class="container menu" aria-label="Notre menu">
+            <div class="menu-toolbar">
+                <div class="menu-filtres" role="group" aria-label="Filtrer par catégorie">
+                    <button class="filtre-menu actif" type="button" data-filter="all" aria-pressed="true">Toutes</button>
+                    <button class="filtre-menu" type="button" data-filter="entrees" aria-pressed="false">Entrées</button>
+                    <button class="filtre-menu" type="button" data-filter="pizzas" aria-pressed="false">Pizzas</button>
+                    <button class="filtre-menu" type="button" data-filter="pates" aria-pressed="false">Pâtes</button>
+                    <button class="filtre-menu" type="button" data-filter="desserts" aria-pressed="false">Desserts</button>
+                    <button class="filtre-menu" type="button" data-filter="boissons" aria-pressed="false">Boissons</button>
+                </div>
+
+                <label class="recherche-menu">
+                    <i data-lucide="search" aria-hidden="true"></i>
+                    <span class="sr-only">Rechercher un plat</span>
+                    <input id="recherche-plat" type="search" placeholder="Rechercher un plat..." autocomplete="off">
+                </label>
+            </div>
+
+            <p class="menu-message" id="menu-message" aria-live="polite"></p>
+
+            <section class="categorie-menu" data-category-section="entrees" aria-labelledby="titre-entrees">
+                <div class="titre-categorie">
+                    <h2 id="titre-entrees">Entrées</h2>
+                    <span class="ligne-categorie" aria-hidden="true"></span>
+                    <span class="compte-categorie">4 plats</span>
+                </div>
+                <div class="grille-plats">
+                    <article class="carte-plat" data-category="entrees" data-name="Burrata cremose" data-description="Burrata crémeuse, tomates colorées, basilic et huile d'olive.">
+                        <div class="image-plat-frame"><img src="../488b859414b9c52ce351ff7a9c105db68899a4f7.png" alt="Burrata et tomates colorées" class="image-plat"></div>
+                        <div class="contenu-plat">
+                            <span class="etiquette-plat" data-tag="vegetarien">Végétarien</span>
+                            <h3>Burrata cremose</h3>
+                            <p>Burrata crémeuse, tomates colorées et basilic frais.</p>
+                            <div class="bas-plat">
+                                <span class="prix-plat">CHF 16.00</span>
+                                <button class="ajouter-plat" type="button" data-add-item="burrata-cremose" data-name="Burrata cremose" data-price="16">Ajouter <span aria-hidden="true">+</span></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="carte-plat" data-category="entrees" data-name="Vitello tonnato" data-description="Veau rôti finement tranché, sauce au thon et câpres.">
+                        <div class="image-plat-frame"><img src="../32601702b5b645b0c6232ecc3da46f6b1d686b55.png" alt="Vitello tonnato aux câpres" class="image-plat"></div>
+                        <div class="contenu-plat">
+                            <span class="etiquette-plat" data-tag="specialite">Spécialité</span>
+                            <h3>Vitello tonnato</h3>
+                            <p>Veau rôti, sauce au thon onctueuse et câpres.</p>
+                            <div class="bas-plat">
+                                <span class="prix-plat">CHF 18.00</span>
+                                <button class="ajouter-plat" type="button" data-add-item="vitello-tonnato" data-name="Vitello tonnato" data-price="18">Ajouter <span aria-hidden="true">+</span></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="carte-plat" data-category="entrees" data-name="Carpaccio di manzo" data-description="Bœuf finement tranché, roquette, parmesan et citron.">
+                        <div class="image-plat-frame"><img src="../8aa7caae3f24cb078942d455af4eaae55c25363a.png" alt="Carpaccio de bœuf au parmesan" class="image-plat"></div>
+                        <div class="contenu-plat">
+                            <span class="etiquette-plat" data-tag="classique">Classique</span>
+                            <h3>Carpaccio di manzo</h3>
+                            <p>Bœuf tendre, roquette, copeaux de parmesan et citron.</p>
+                            <div class="bas-plat">
+                                <span class="prix-plat">CHF 19.00</span>
+                                <button class="ajouter-plat" type="button" data-add-item="carpaccio" data-name="Carpaccio di manzo" data-price="19">Ajouter <span aria-hidden="true">+</span></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="carte-plat" data-category="entrees" data-name="Bruschetta al pomodoro" data-description="Pain grillé, tomates mûries au soleil, ail et basilic.">
+                        <div class="image-plat-frame"><img src="../0451316affabbd461dd94bdc834c89e2e2b7a29a.png" alt="Bruschetta aux tomates et au basilic" class="image-plat"></div>
+                        <div class="contenu-plat">
+                            <span class="etiquette-plat" data-tag="vegetarien">Végétarien</span>
+                            <h3>Bruschetta al pomodoro</h3>
+                            <p>Tomates mûries au soleil, ail doux et basilic frais.</p>
+                            <div class="bas-plat">
+                                <span class="prix-plat">CHF 12.00</span>
+                                <button class="ajouter-plat" type="button" data-add-item="bruschetta-pomodoro" data-name="Bruschetta al pomodoro" data-price="12">Ajouter <span aria-hidden="true">+</span></button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="categorie-menu" data-category-section="pizzas" aria-labelledby="titre-pizzas">
+                <div class="titre-categorie">
+                    <h2 id="titre-pizzas">Pizzas</h2>
+                    <span class="ligne-categorie" aria-hidden="true"></span>
+                    <span class="compte-categorie">4 plats</span>
+                </div>
+                <div class="grille-plats">
+                    <article class="carte-plat" data-category="pizzas" data-name="Pizza Margherita DOP" data-description="Tomate San Marzano, mozzarella di bufala DOP et basilic frais.">
+                        <div class="image-plat-frame"><img src="../aa9615109e5ddd99722d3059d8dde56ae1cbbfbb.png" alt="Pizza Margherita garnie de basilic" class="image-plat"></div>
+                        <div class="contenu-plat">
+                            <span class="etiquette-plat" data-tag="vegetarien">Végétarien</span>
+                            <h3>Pizza Margherita DOP</h3>
+                            <p>San Marzano, mozzarella di bufala DOP et basilic.</p>
+                            <div class="bas-plat">
+                                <span class="prix-plat">CHF 19.00</span>
+                                <button class="ajouter-plat" type="button" data-add-item="margherita" data-name="Pizza Margherita DOP" data-price="19">Ajouter <span aria-hidden="true">+</span></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="carte-plat" data-category="pizzas" data-name="Pizza Diavola" data-description="Tomate, mozzarella, salami piccantino et piment.">
+                        <div class="image-plat-frame"><img src="../47aa08eda0044891f7bdb4f7ed8ac920b03a70d3.png" alt="Pizza Diavola au salami épicé" class="image-plat"></div>
+                        <div class="contenu-plat">
+                            <span class="etiquette-plat" data-tag="piquant">Piquant</span>
+                            <h3>Pizza Diavola</h3>
+                            <p>Tomate, mozzarella, salami piquant et piment.</p>
+                            <div class="bas-plat">
+                                <span class="prix-plat">CHF 22.00</span>
+                                <button class="ajouter-plat" type="button" data-add-item="diavola" data-name="Pizza Diavola" data-price="22">Ajouter <span aria-hidden="true">+</span></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="carte-plat" data-category="pizzas" data-name="Pizza Quattro formaggi" data-description="Mozzarella, gorgonzola, taleggio et parmigiano.">
+                        <div class="image-plat-frame"><img src="../01188ccb72dfc6dd15adb161c94671b381255b6c.png" alt="Pizza aux quatre fromages" class="image-plat"></div>
+                        <div class="contenu-plat">
+                            <span class="etiquette-plat" data-tag="vegetarien">Végétarien</span>
+                            <h3>Pizza Quattro formaggi</h3>
+                            <p>Mozzarella, gorgonzola, taleggio et parmesan.</p>
+                            <div class="bas-plat">
+                                <span class="prix-plat">CHF 24.00</span>
+                                <button class="ajouter-plat" type="button" data-add-item="quattro-formaggi" data-name="Pizza Quattro formaggi" data-price="24">Ajouter <span aria-hidden="true">+</span></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="carte-plat" data-category="pizzas" data-name="Pizza Prosciutto e rucola" data-description="Jambon cru, roquette fraîche, parmesan et mozzarella.">
+                        <div class="image-plat-frame"><img src="../07f15057016b29c85555c5f1d7fc6755ba1e2628.png" alt="Pizza au prosciutto et à la roquette" class="image-plat"></div>
+                        <div class="contenu-plat">
+                            <span class="etiquette-plat" data-tag="favori">Favori</span>
+                            <h3>Pizza Prosciutto e rucola</h3>
+                            <p>Jambon cru, roquette fraîche et copeaux de parmesan.</p>
+                            <div class="bas-plat">
+                                <span class="prix-plat">CHF 25.00</span>
+                                <button class="ajouter-plat" type="button" data-add-item="prosciutto-rucola" data-name="Pizza Prosciutto e rucola" data-price="25">Ajouter <span aria-hidden="true">+</span></button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="categorie-menu" data-category-section="pates" aria-labelledby="titre-pates">
+                <div class="titre-categorie">
+                    <h2 id="titre-pates">Pâtes</h2>
+                    <span class="ligne-categorie" aria-hidden="true"></span>
+                    <span class="compte-categorie">4 plats</span>
+                </div>
+                <div class="grille-plats">
+                    <article class="carte-plat" data-category="pates" data-name="Spaghetti alla carbonara" data-description="Guanciale, jaune d'œuf, pecorino romano et poivre noir.">
+                        <div class="image-plat-frame"><img src="../29c52eee4792c5200554cb4a61cff59250739350.png" alt="Spaghetti carbonara au guanciale" class="image-plat"></div>
+                        <div class="contenu-plat">
+                            <span class="etiquette-plat" data-tag="signature">Signature</span>
+                            <h3>Spaghetti alla carbonara</h3>
+                            <p>Guanciale, œuf, pecorino romano et poivre noir.</p>
+                            <div class="bas-plat">
+                                <span class="prix-plat">CHF 24.00</span>
+                                <button class="ajouter-plat" type="button" data-add-item="carbonara" data-name="Spaghetti alla carbonara" data-price="24">Ajouter <span aria-hidden="true">+</span></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="carte-plat" data-category="pates" data-name="Tagliatelle al ragù" data-description="Tagliatelles fraîches, ragù mijoté et parmesan.">
+                        <div class="image-plat-frame"><img src="../4b2582b75f97abd41b055e21c6454ec91564dd3c.png" alt="Tagliatelles fraîches au ragù" class="image-plat"></div>
+                        <div class="contenu-plat">
+                            <span class="etiquette-plat" data-tag="maison">Fait maison</span>
+                            <h3>Tagliatelle al ragù</h3>
+                            <p>Tagliatelles fraîches, ragù mijoté et parmesan.</p>
+                            <div class="bas-plat">
+                                <span class="prix-plat">CHF 25.00</span>
+                                <button class="ajouter-plat" type="button" data-add-item="tagliatelle" data-name="Tagliatelle al ragù" data-price="25">Ajouter <span aria-hidden="true">+</span></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="carte-plat" data-category="pates" data-name="Linguine alle vongole" data-description="Palourdes fraîches, ail, persil et vin blanc.">
+                        <div class="image-plat-frame"><img src="../36ac42f19643548ab7112250c849d4e36e858444.png" alt="Linguine aux palourdes" class="image-plat"></div>
+                        <div class="contenu-plat">
+                            <span class="etiquette-plat" data-tag="mer">De la mer</span>
+                            <h3>Linguine alle vongole</h3>
+                            <p>Palourdes fraîches, ail, persil et vin blanc.</p>
+                            <div class="bas-plat">
+                                <span class="prix-plat">CHF 28.00</span>
+                                <button class="ajouter-plat" type="button" data-add-item="linguine-vongole" data-name="Linguine alle vongole" data-price="28">Ajouter <span aria-hidden="true">+</span></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="carte-plat" data-category="pates" data-name="Risotto ai funghi porcini" data-description="Riz crémeux, cèpes de saison et parmigiano.">
+                        <div class="image-plat-frame"><img src="../3956115e796867080c265f4f7c4d442d49a46550.png" alt="Risotto crémeux aux cèpes" class="image-plat"></div>
+                        <div class="contenu-plat">
+                            <span class="etiquette-plat" data-tag="vegetarien">Végétarien</span>
+                            <h3>Risotto ai funghi porcini</h3>
+                            <p>Riz crémeux, cèpes de saison et parmigiano.</p>
+                            <div class="bas-plat">
+                                <span class="prix-plat">CHF 26.00</span>
+                                <button class="ajouter-plat" type="button" data-add-item="risotto-funghi" data-name="Risotto ai funghi porcini" data-price="26">Ajouter <span aria-hidden="true">+</span></button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="categorie-menu" data-category-section="desserts" aria-labelledby="titre-desserts">
+                <div class="titre-categorie">
+                    <h2 id="titre-desserts">Desserts</h2>
+                    <span class="ligne-categorie" aria-hidden="true"></span>
+                    <span class="compte-categorie">4 plats</span>
+                </div>
+                <div class="grille-plats">
+                    <article class="carte-plat" data-category="desserts" data-name="Tiramisù della casa" data-description="Crème mascarpone, café espresso et cacao.">
+                        <div class="image-plat-frame"><img src="../87442ccf0237c6f58855b28a9decb501bd807162.png" alt="Part de tiramisù saupoudrée de cacao" class="image-plat"></div>
+                        <div class="contenu-plat">
+                            <span class="etiquette-plat" data-tag="maison">Fait maison</span>
+                            <h3>Tiramisù della casa</h3>
+                            <p>Crème mascarpone, café espresso et cacao.</p>
+                            <div class="bas-plat">
+                                <span class="prix-plat">CHF 11.00</span>
+                                <button class="ajouter-plat" type="button" data-add-item="tiramisu" data-name="Tiramisù della casa" data-price="11">Ajouter <span aria-hidden="true">+</span></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="carte-plat" data-category="desserts" data-name="Panna cotta ai frutti rossi" data-description="Panna cotta à la vanille, coulis et fruits rouges frais.">
+                        <div class="image-plat-frame"><img src="../2d5c0b539daa75af54c8017b307db714308da9ff.png" alt="Panna cotta avec des fruits rouges" class="image-plat"></div>
+                        <div class="contenu-plat">
+                            <span class="etiquette-plat" data-tag="vegetarien">Végétarien</span>
+                            <h3>Panna cotta ai frutti rossi</h3>
+                            <p>Crème vanillée, coulis et fruits rouges frais.</p>
+                            <div class="bas-plat">
+                                <span class="prix-plat">CHF 11.00</span>
+                                <button class="ajouter-plat" type="button" data-add-item="panna-cotta" data-name="Panna cotta ai frutti rossi" data-price="11">Ajouter <span aria-hidden="true">+</span></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="carte-plat" data-category="desserts" data-name="Cannoli siciliani" data-description="Cannoli croustillants garnis de ricotta sucrée et pistache.">
+                        <div class="image-plat-frame"><img src="../ff5f2e72798fd80902799f7e0fc3dac1cf3f62ec.png" alt="Cannoli siciliens garnis de ricotta" class="image-plat"></div>
+                        <div class="contenu-plat">
+                            <span class="etiquette-plat" data-tag="specialite">Spécialité</span>
+                            <h3>Cannoli siciliani</h3>
+                            <p>Ricotta douce, éclats de pistache et zeste d'orange.</p>
+                            <div class="bas-plat">
+                                <span class="prix-plat">CHF 12.00</span>
+                                <button class="ajouter-plat" type="button" data-add-item="cannoli" data-name="Cannoli siciliani" data-price="12">Ajouter <span aria-hidden="true">+</span></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="carte-plat" data-category="desserts" data-name="Affogato al caffè" data-description="Glace à la vanille et espresso chaud.">
+                        <div class="image-plat-frame"><img src="../ccb9cf6ccccbd7dbe413a13c244818198c5a4aa9.png" alt="Affogato au café et à la glace vanille" class="image-plat"></div>
+                        <div class="contenu-plat">
+                            <span class="etiquette-plat" data-tag="classique">Classique</span>
+                            <h3>Affogato al caffè</h3>
+                            <p>Glace à la vanille délicatement nappée d'espresso.</p>
+                            <div class="bas-plat">
+                                <span class="prix-plat">CHF 9.00</span>
+                                <button class="ajouter-plat" type="button" data-add-item="affogato" data-name="Affogato al caffè" data-price="9">Ajouter <span aria-hidden="true">+</span></button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="categorie-menu" data-category-section="boissons" aria-labelledby="titre-boissons">
+                <div class="titre-categorie">
+                    <h2 id="titre-boissons">Boissons</h2>
+                    <span class="ligne-categorie" aria-hidden="true"></span>
+                    <span class="compte-categorie">4 plats</span>
+                </div>
+                <div class="grille-plats">
+                    <article class="carte-plat" data-category="boissons" data-name="Spritz Aperol" data-description="Apéritif italien pétillant, orange et prosecco.">
+                        <div class="image-plat-frame"><img src="../8a21fa7932b665d9a6fc8e9483b218cdf8080ac1.png" alt="Spritz Aperol servi avec une orange" class="image-plat"></div>
+                        <div class="contenu-plat">
+                            <span class="etiquette-plat" data-tag="aperitif">Apéritif</span>
+                            <h3>Spritz Aperol</h3>
+                            <p>Orange, prosecco et une touche pétillante.</p>
+                            <div class="bas-plat">
+                                <span class="prix-plat">CHF 13.00</span>
+                                <button class="ajouter-plat" type="button" data-add-item="spritz" data-name="Spritz Aperol" data-price="13">Ajouter <span aria-hidden="true">+</span></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="carte-plat" data-category="boissons" data-name="Chianti Classico DOCG" data-description="Vin rouge toscan, notes de cerise et d'épices.">
+                        <div class="image-plat-frame"><img src="../c38bf9bbc5587bf63b90b539478d20e024988970.png" alt="Bouteille de Chianti Classico et verre de vin rouge" class="image-plat"></div>
+                        <div class="contenu-plat">
+                            <span class="etiquette-plat" data-tag="vin">Vin rouge</span>
+                            <h3>Chianti Classico DOCG</h3>
+                            <p>Vin toscan, notes de cerise et d'épices.</p>
+                            <div class="bas-plat">
+                                <span class="prix-plat">CHF 12.00</span>
+                                <button class="ajouter-plat" type="button" data-add-item="chianti" data-name="Chianti Classico DOCG" data-price="12">Ajouter <span aria-hidden="true">+</span></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="carte-plat" data-category="boissons" data-name="Limonata della casa" data-description="Citron frais, eau pétillante et menthe.">
+                        <div class="image-plat-frame"><img src="../297a19410c7b8725995e4ed26b69408c442937f0.png" alt="Limonade maison au citron et à la menthe" class="image-plat"></div>
+                        <div class="contenu-plat">
+                            <span class="etiquette-plat" data-tag="maison">Maison</span>
+                            <h3>Limonata della casa</h3>
+                            <p>Citron frais, eau pétillante et menthe.</p>
+                            <div class="bas-plat">
+                                <span class="prix-plat">CHF 6.00</span>
+                                <button class="ajouter-plat" type="button" data-add-item="limonata" data-name="Limonata della casa" data-price="6">Ajouter <span aria-hidden="true">+</span></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="carte-plat" data-category="boissons" data-name="Espresso" data-description="Café italien intense, torréfié à Naples.">
+                        <div class="image-plat-frame"><img src="../b19d1e4b8c7c8cef8b614c3f5c45eccdf4c71b05.png" alt="Espresso italien et grains de café" class="image-plat"></div>
+                        <div class="contenu-plat">
+                            <span class="etiquette-plat" data-tag="cafe">Café italien</span>
+                            <h3>Espresso</h3>
+                            <p>Café intense, torréfié à l'italienne.</p>
+                            <div class="bas-plat">
+                                <span class="prix-plat">CHF 4.00</span>
+                                <button class="ajouter-plat" type="button" data-add-item="espresso" data-name="Espresso" data-price="4">Ajouter <span aria-hidden="true">+</span></button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <dialog class="dialog-panier" id="dialog-panier" aria-labelledby="titre-panier">
+                <div class="entete-dialogue">
+                    <div>
+                        <p class="surtitre-dialogue">Bella Vita</p>
+                        <h2 id="titre-panier">Votre panier</h2>
+                    </div>
+                    <button class="fermer-dialogue" type="button" aria-label="Fermer le panier">&times;</button>
+                </div>
+                <ul class="liste-panier" id="liste-panier"></ul>
+                <p class="panier-vide" id="panier-vide">Votre panier est encore vide.</p>
+                <div class="total-panier">
+                    <span>Total</span>
+                    <strong id="total-panier">CHF 0.00</strong>
+                </div>
+                <p class="note-panier">Démo : les commandes ne sont pas transmises au restaurant.</p>
+            </dialog>
+        </section>
+    </main>
+
+    <aside class="menu-infos" aria-label="Informations sur le menu">
+        <p><i data-lucide="leaf" aria-hidden="true"></i> Allergies ? Notre équipe vous renseigne volontiers.</p>
+        <p><i data-lucide="shopping-bag" aria-hidden="true"></i> Tous les plats sont disponibles à l’emporter.</p>
+        <p><i data-lucide="clock-3" aria-hidden="true"></i> Cuisine ouverte jusqu’à 21h30.</p>
+    </aside>
+
+    <footer class="pied-page">
+        <div class="footer-contenu">
+            <div class="footer-colonne footer-presentation">
+                <h2>BELLA VITA</h2>
+                <p class="footer-sous-titre">RISTORANTE ITALIANO</p>
+                <p>
+                    Une cuisine italienne de saison, préparée chaque jour avec des
+                    produits frais et des recettes de famille.
+                </p>
+
+                <div class="reseaux-sociaux" aria-label="Réseaux sociaux">
+                    <a href="#" aria-label="Instagram">
+                        <i data-lucide="instagram"></i>
+                    </a>
+                    <a href="#" aria-label="Facebook">
+                        <i data-lucide="facebook"></i>
+                    </a>
+                </div>
+            </div>
+
+            <nav class="footer-colonne" aria-label="Navigation de pied de page">
+                <h2>NAVIGATION</h2>
+                <a href="Page_d'accueil.html">Accueil</a>
+                <a href="Page_menu.html" aria-current="page">La carte</a>
+                <a href="Page_réservation.html">Réservation</a>
+                <a href="Page_commande.html">Commander</a>
+                <a href="Page_equipe.html">Notre équipe</a>
+                <a href="Page_contact.html">Contact</a>
+            </nav>
+
+            <section class="footer-colonne" aria-labelledby="footer-horaires">
+                <h2 id="footer-horaires">HORAIRES</h2>
+                <p class="jour">Mardi – Vendredi</p>
+                <p>11h30 – 14h00 · 18h30 – 22h30</p>
+                <p class="jour">Samedi – Dimanche</p>
+                <p>12h00 – 22h30 (service continu)</p>
+                <p class="jour">Lundi : fermé</p>
+            </section>
+
+            <section class="footer-colonne" aria-labelledby="footer-contact">
+                <h2 id="footer-contact">CONTACT</h2>
+                <div class="footer-contact">
+                    <i data-lucide="map-pin" aria-hidden="true"></i>
+                    <span>Rue du Lac 24<br>1400 Yverdon-les-Bains</span>
+                </div>
+                <div class="footer-contact">
+                    <i data-lucide="phone" aria-hidden="true"></i>
+                    <a href="tel:+41241234567">+41 24 123 45 67</a>
+                </div>
+                <div class="footer-contact">
+                    <i data-lucide="mail" aria-hidden="true"></i>
+                    <a href="mailto:bonjour@bellavita-ristorante.ch">
+                        bonjour@bellavita-ristorante.ch
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <div class="footer-bas">
+            <p>© 2026 Bella Vita – Ristorante Italiano · Projet scolaire ICT-426</p>
+            <p>Site de démonstration : aucune réservation ni commande réelle</p>
+        </div>
+    </footer>
+    <button class="resume-panier" id="resume-panier" type="button" aria-haspopup="dialog" aria-controls="dialog-panier">
+        <i data-lucide="shopping-bag" aria-hidden="true"></i>
+        <span id="texte-resume-panier">Voir le panier · 0 article · CHF 0.00</span>
+    </button>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script>
+        lucide.createIcons();
+
+        const categoryButtons = document.querySelectorAll(".filtre-menu");
+        const menuCards = document.querySelectorAll(".carte-plat");
+        const menuSections = document.querySelectorAll(".categorie-menu");
+        const menuSearch = document.querySelector("#recherche-plat");
+        const menuMessage = document.querySelector("#menu-message");
+        const cart = new Map();
+        const cartDialog = document.querySelector("#dialog-panier");
+        const cartSummary = document.querySelector("#resume-panier");
+        const headerCartButton = document.querySelector("#ouvrir-panier");
+        const cartList = document.querySelector("#liste-panier");
+        const cartCount = document.querySelector(".nombre-panier");
+        const cartSummaryText = document.querySelector("#texte-resume-panier");
+        const cartTotal = document.querySelector("#total-panier");
+
+        let selectedCategory = "all";
+
+        function formatPrice(amount) {
+            return `CHF ${amount.toFixed(2)}`;
+        }
+
+        function updateMenu() {
+            const query = menuSearch.value.trim().toLocaleLowerCase("fr");
+            let visibleCount = 0;
+
+            menuCards.forEach((card) => {
+                const matchesCategory = selectedCategory === "all" || card.dataset.category === selectedCategory;
+                const searchableText = `${card.dataset.name} ${card.dataset.description}`.toLocaleLowerCase("fr");
+                const matchesSearch = searchableText.includes(query);
+                const isVisible = matchesCategory && matchesSearch;
+                card.hidden = !isVisible;
+
+                if (isVisible) {
+                    visibleCount += 1;
+                }
+            });
+
+            menuSections.forEach((section) => {
+                const hasVisibleCards = Array.from(section.querySelectorAll(".carte-plat"))
+                    .some((card) => !card.hidden);
+                section.hidden = !hasVisibleCards;
+            });
+
+            menuMessage.textContent = query && visibleCount === 0
+                ? "Aucun plat ne correspond à votre recherche."
+                : "";
+        }
+
+        function updateCart() {
+            const items = Array.from(cart.values());
+            const count = items.reduce((sum, item) => sum + item.quantity, 0);
+            const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+            cartCount.textContent = count;
+            headerCartButton.setAttribute(
+                "aria-label",
+                `Voir le panier, ${count} ${count === 1 ? "article" : "articles"}, ${formatPrice(total)}`
+            );
+            cartSummaryText.textContent = `Voir le panier · ${count} ${count === 1 ? "article" : "articles"} · ${formatPrice(total)}`;
+            cartTotal.textContent = formatPrice(total);
+            cartList.replaceChildren();
+            document.querySelector("#panier-vide").hidden = count > 0;
+
+            items.forEach((item) => {
+                const row = document.createElement("li");
+                row.className = "article-panier";
+
+                const name = document.createElement("span");
+                name.textContent = `${item.name} × ${item.quantity}`;
+
+                const price = document.createElement("strong");
+                price.textContent = formatPrice(item.price * item.quantity);
+
+                row.append(name, price);
+                cartList.append(row);
+            });
+        }
+
+        categoryButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                selectedCategory = button.dataset.filter;
+                categoryButtons.forEach((item) => {
+                    const isSelected = item === button;
+                    item.classList.toggle("actif", isSelected);
+                    item.setAttribute("aria-pressed", String(isSelected));
+                });
+                updateMenu();
+            });
+        });
+
+        menuSearch.addEventListener("input", updateMenu);
+
+        document.querySelectorAll(".ajouter-plat").forEach((button) => {
+            button.addEventListener("click", () => {
+                const item = cart.get(button.dataset.addItem) ?? {
+                    name: button.dataset.name,
+                    price: Number(button.dataset.price),
+                    quantity: 0
+                };
+                item.quantity += 1;
+                cart.set(button.dataset.addItem, item);
+                updateCart();
+            });
+        });
+
+        cartSummary.addEventListener("click", () => cartDialog.showModal());
+        headerCartButton.addEventListener("click", () => cartDialog.showModal());
+        document.querySelector(".fermer-dialogue").addEventListener("click", () => cartDialog.close());
+        cartDialog.addEventListener("click", (event) => {
+            if (event.target === cartDialog) {
+                cartDialog.close();
+            }
+        });
+
+        updateCart();
+    </script>
 </body>
 </html>
-
-<a href="Page_d'accueil.html" class="font_style">Accueil</a>
