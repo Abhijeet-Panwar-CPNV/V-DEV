@@ -1,63 +1,67 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="../Page_CSS/Restaurant.css">
-    <script src="Page_JS/Restaurant.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <title>Document</title>
+    <script src="../Page_JS/Restaurant.js" defer></script>
+    <title>Bella Vita — Ristorante Italiano</title>
 </head>
 <body>
-    <!-- Barre de navigation -->
     <header class="navbar">
         <div class="container nav-container">
             <a href="#" class="logo">
                 <span class="logo-main">BELLA VITA</span>
-                <span class="logo-sub">RISTORANTE ITA</span>
+                <span class="logo-sub">RISTORANTE ITALIANO</span>
             </a>
 
             <nav class="nav-links">
-                <a href="#">ACCEUIL </a>
-                <a href="#">LA CARTE </a>
-                <a href="#">RÉSERVATION </a> 
-                <a href="#">COMMANDER </a>
-                <a href="#">NOTRE ÉQUIPE </a>
-                <a href="#">CONTACT</a>
+                <a href="#" class="active">ACCUEIL</a>
+                <a href="Page_menu.html">LA CARTE</a>
+                <a href="Page_réservation.html">RÉSERVATION</a>
+                <a href="Page_commande.html">COMMANDER</a>
+                <a href="#">NOTRE ÉQUIPE</a>
+                <a href="Page_contact.html">CONTACT</a>
             </nav>
-            
+
             <div class="nav-actions">
                 <button class="cart-btn open-cart" aria-label="Panier">
-                    <span class="icon-symbol">&#128717;</span>
-                    <span class="cart-badge" id="cart-count"></span>
+                    <a href="Page_commande.html">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </a>
+                    <span class="cart-badge" id="cart-count">0</span>
                 </button>
-                <button class="btn btn-dark open-booking">RÉSERVER UNE TABLE</button>
+                <a href="Page_réservation.html">
+                    <button class="btn btn-dark open-booking">RÉSERVER UNE TABLE</button>
+                </a>
             </div>
         </div>
     </header>
 
-    <!-- Section Hero -->
-     <section class="hero">
-        <img src="../Images/v-DEV.png" alt="Cusine italienne Bella Vita" class="hero-bg">
+    <section class="hero">
+        <img src="../Images/v-DEV.png" alt="Cuisine italienne Bella Vita" class="hero-bg">
         <div class="hero-overlay"></div>
         <div class="container hero-content">
             <div class="eyebrow">
                 <span class="line"></span>
-                <span>RISTORANTE ITALIANO  YVERDON-LES-BAINS</span>
+                <span>RISTORANTE ITALIANO · YVERDON-LES-BAINS</span>
             </div>
             <h1>La <em>dolce vita</em><br>dans votre assiette</h1>
             <p class="hero-desc">
                 Pâtes fraîches, pizzas au feu de bois et produits de saison : une cuisine italienne généreuse, à partager en famille ou entre amis.
             </p>
             <div class="hero-buttons">
-                <button class="btn btn-light" id="btn-carte">DÉCOUVRIR LA CARTE &rarr;</button>
-                <button class="btn btn-outline-light open-booking">RÉSERVER UNE TABLE</button>
+                <a href="Page_menu.html">
+                    <button class="btn btn-light" id="btn-carte">DÉCOUVRIR LA CARTE &rarr;</button>
+                </a>
+                <a href="Page_réservation.html">
+                    <button class="btn btn-outline-light open-booking">RÉSERVER UNE TABLE</button>
+                </a>
             </div>
         </div>
-     </section>
+    </section>
 
-     <!-- Bandeau d'informations -->
-      <!-- Bandeau d'informations -->
     <section class="info-bar">
         <div class="container info-grid">
             <div class="info-item">
@@ -91,5 +95,236 @@
             </div>
         </div>
     </section>
+
+    <section class="story-section">
+        <div class="container story-grid">
+            <div class="story-images">
+                <div class="img-main">
+                    <img src="../Images/Image_haut.png" alt="Salle du restaurant Bella Vita">
+                </div>
+                <div class="img-sub">
+                    <img src="../Images/Image_bas.png" alt="Pâtes fraîches maison">
+                </div>
+                <div class="badge-2009">
+                    <span class="badge-top">DEPUIS</span>
+                    <span class="badge-year">2009</span>
+                </div>
+            </div>
+
+            <div class="story-content">
+                <div class="eyebrow eyebrow-dark">
+                    <span class="line"></span>
+                    <span>NOTRE HISTOIRE</span>
+                </div>
+                <h2>L'authenticité d'une trattoria familiale</h2>
+                <p class="story-desc">
+                    Fondée en 2009 au cœur d'Yverdon-les-Bains, Bella Vita perpétue les recettes transmises de génération en génération. Chaque matin, nos pâtes sont pétries sur place et nos pizzas cuisent au feu de bois.
+                </p>
+                <blockquote class="story-quote">
+                    « La cuisine italienne, c'est avant tout l'amour des produits simples et le plaisir de partager. »
+                    <cite>— Marco Bellini, Chef fondateur</cite>
+                </blockquote>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">2009</span>
+                        <span class="stat-label">Année de création</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100 %</span>
+                        <span class="stat-label">Fait maison</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">450 °C</span>
+                        <span class="stat-label">Four à bois</span>
+                    </div>
+                </div>
+
+                <a href="#" class="btn btn-outline-dark">DÉCOUVRIR NOTRE ÉQUIPE</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="specialties-section" id="carte">
+        <div class="container">
+            <div class="section-header-center">
+                <div class="eyebrow eyebrow-center">
+                    <span class="line"></span>
+                    <span>NOS SPÉCIALITÉS</span>
+                    <span class="line"></span>
+                </div>
+                <h2>Les grands classiques de l'Italie</h2>
+                <p class="section-subtitle">
+                    Pâtes fraîches, pizzas napolitaines, risotto crémeux et desserts maison : nos plats signature, préparés à la minute.
+                </p>
+            </div>
+
+            <div class="specialties-grid">
+                <article class="dish-card">
+                    <div class="dish-img-wrap">
+                        <img src="../Images/Patês_fraîche.png" alt="Tagliatelle al ragù">
+                        <span class="dish-badge">Pâtes fraîches</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3>Tagliatelle al ragù</h3>
+                        <p class="dish-desc">Pâtes maison, ragù de bœuf mijoté six heures.</p>
+                        <span class="dish-price">CHF 25.50</span>
+                    </div>
+                </article>
+
+                <article class="dish-card">
+                    <div class="dish-img-wrap">
+                        <img src="../Images/Pizza_Napolitaine.png" alt="Pizza Margherita DOP">
+                        <span class="dish-badge">Pizza napolitaine</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3>Pizza Margherita DOP</h3>
+                        <p class="dish-desc">Tomate San Marzano, mozzarella di bufala, basilic.</p>
+                        <span class="dish-price">CHF 19.00</span>
+                    </div>
+                </article>
+
+                <article class="dish-card">
+                    <div class="dish-img-wrap">
+                        <img src="../Images/Risotto.png" alt="Risotto ai funghi porcini">
+                        <span class="dish-badge">Risotto</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3>Risotto ai funghi porcini</h3>
+                        <p class="dish-desc">Riz carnaroli, cèpes, parmesan et thym frais.</p>
+                        <span class="dish-price">CHF 29.00</span>
+                    </div>
+                </article>
+
+                <article class="dish-card">
+                    <div class="dish-img-wrap">
+                        <img src="../Images/Desert maison.png" alt="Tiramisù della casa">
+                        <span class="dish-badge">Dessert maison</span>
+                    </div>
+                    <div class="dish-body">
+                        <h3>Tiramisù della casa</h3>
+                        <p class="dish-desc">Mascarpone, biscuits au café et cacao amer.</p>
+                        <span class="dish-price">CHF 11.00</span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="section-cta-center">
+                <a href="#" class="btn btn-light">
+                    <span>DÉCOUVRIR TOUTE LA CARTE</span>
+                    <i class="fa-solid fa-arrow-right btn-icon-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="craft-banner">
+        <img src="../Images/four-bois.png" alt="Four à bois traditionnel" class="craft-bg">
+        <div class="craft-overlay"></div>
+        <div class="container craft-content">
+            <div class="eyebrow eyebrow-center">
+                <span class="line"></span>
+                <span>LE SAVOIR-FAIRE</span>
+                <span class="line"></span>
+            </div>
+            <blockquote>
+                « Chaque pizza est façonnée à la main, puis cuite 90 secondes dans notre four à bois. »
+            </blockquote>
+        </div>
+    </section>
+
+    <section class="offers-section" id="offres">
+        <div class="container">
+            <div class="section-header-center">
+                <div class="eyebrow eyebrow-center eyebrow-dark">
+                    <span class="line"></span>
+                    <span>OFFRES DU MOMENT</span>
+                    <span class="line"></span>
+                </div>
+                <h2>Profitez de nos formules</h2>
+                <p class="section-subtitle section-subtitle-dark">
+                    Des offres renouvelées chaque saison, à déguster sur place ou à emporter.
+                </p>
+            </div>
+
+            <div class="offers-grid">
+                <article class="offer-card">
+                    <img src="../Images/Menu_Midi.png" alt="Menu du midi" class="offer-img">
+                    <div class="offer-overlay"></div>
+                    <div class="offer-content">
+                        <span class="offer-tag">Du mardi au vendredi</span>
+                        <h3>Menu du midi</h3>
+                        <p class="offer-desc">Entrée, plat du jour et café, servis de 11h30 à 14h00.</p>
+                        <div class="offer-footer">
+                            <div class="offer-prices">
+                                <span class="price-current">CHF 29.–</span>
+                                <span class="price-old">CHF 38.–</span>
+                            </div>
+                            <a href="#" class="btn btn-light btn-sm">COMMANDER</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="offer-card">
+                    <img src="../Images/aperitivo-vendredi.png" alt="Aperitivo du vendredi" class="offer-img">
+                    <div class="offer-overlay"></div>
+                    <div class="offer-content">
+                        <span class="offer-tag">Chaque vendredi · 17h – 19h</span>
+                        <h3>Aperitivo du vendredi</h3>
+                        <p class="offer-desc">Spritz et planche d'antipasti pour deux personnes, en terrasse.</p>
+                        <div class="offer-footer">
+                            <div class="offer-prices">
+                                <span class="price-current">CHF 32.–</span>
+                                <span class="price-old">CHF 42.–</span>
+                            </div>
+                            <button type="button" class="btn btn-light btn-sm open-booking">RÉSERVER</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal-backdrop" id="booking-modal">
+        <div class="modal-box">
+            <button class="close-btn" id="close-booking">&times;</button>
+            <h3>Réserver une table</h3>
+            <form class="booking-form" id="booking-form">
+                <div class="form-row">
+                    <label>Date <input type="date" required></label>
+                    <label>Heure
+                        <select required>
+                            <option value="12:00">12:00</option>
+                            <option value="19:30">19:30</option>
+                            <option value="20:30">20:30</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>Personnes <input type="number" min="1" max="12" value="2" required></label>
+                    <label>Nom <input type="text" placeholder="Votre nom" required></label>
+                </div>
+                <button type="submit" class="btn btn-dark full-width">CONFIRMER LA RÉSERVATION</button>
+                <p class="form-feedback" id="booking-feedback"></p>
+            </form>
+        </div>
+    </div>
+
+    <div class="drawer-backdrop" id="cart-drawer">
+        <div class="drawer-box">
+            <div class="drawer-header">
+                <h3>Votre panier</h3>
+                <button class="close-btn" id="close-cart">&times;</button>
+            </div>
+            <div class="cart-items" id="cart-items"></div>
+            <div class="drawer-footer">
+                <div class="cart-total">
+                    <span>Total</span>
+                    <strong id="cart-total">0.00 CHF</strong>
+                </div>
+                <button class="btn btn-dark full-width" id="checkout-btn">COMMANDER</button>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
