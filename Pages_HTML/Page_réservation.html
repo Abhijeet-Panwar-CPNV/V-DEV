@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Réservation - Bella Vita</title>
+
+    <!-- J'importe mon fichier CSS -->
+    <link rel="stylesheet" href="../Page_CSS/reservation.css">
+</head>
+
+<body>
+    <!-- En-tête du restaurant -->
+    <header class="entete">
+
+        <!-- Logo Bella Vita-->
+        <a href="Page_d'accueil.html" class="logo">
+            <span class="logo-nom">BELLA VITA</span>
+            <span class="logo-sous-titre">RISTORANTE ITALIANO</span>
+        </a>
+
+         <!-- Menu de navigation -->
+    <nav class="navigation">
+        <a href="Page_d'accueil.html">Accueil</a>
+        <a href="Page_menu.html">La carte</a>
+
+        <!-- Page actuelle -->
+        <a href="Page_réservation.html">Réservation</a>
+
+        <a href="Page_commande.html">Commander</a>
+        <a href="Page_equipe.html">Notre équipe</a>
+        <a href="Page_contact.html">Contact</a>
+    </nav>
+
+    <!-- Actions à droite -->
+    <div class="actions-header">
+
+        <!-- Icône du panier -->
+        <a href="Page_commande.html" class="panier"
+           aria-label="Voir le panier">
+            <i data-lucide="shopping-bag"></i>
+            <span class="nombre-panier">0</span>
+        </a>
+
+        <!-- Bouton de réservation -->
+        <a href="Page_réservation.html" class="bouton-header">
+            RÉSERVER UNE TABLE
+        </a>
+
+    </div>
+    </header>
+
+    <!-- Présentation de la page -->
+    <section class="banniere">
+        <p>RÉSERVATION</p>
+        <h2>Réservez votre table</h2>
+        <p>Nous serons ravis de vous accueillir</p>
+        
+    </section>
+
+    <!-- Contenu principal -->
+    <main class="contenu-reservation">
+
+        <!-- Colonne de gauche -->
+        <div class="colonne-informations">
+
+            <!-- Informations sur le restaurant -->
+            <section class="informations">
+                <h2>Bon à savoir</h2>
+
+                <div class="info-item">
+                    <span data-lucide="clock-3" class="info-icone"></span>
+                    <div>
+                        <h3>Horaires</h3>
+                        <p>Mar – Ven : 11h30 – 14h00 · 18h30 – 22h30</p>
+                        <p>Sam – Dim : 12h00 – 22h30 · Lundi fermé</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span data-lucide="users-round" class="info-icone"></span>
+                    <div>
+                        <h3>Plus de 6 personnes ?</h3>
+                        <p>Appelez-nous au +41 24 123 45 67</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span data-lucide="calendar-days" class="info-icone"></span>
+                    <div>
+                        <h3>Votre table vous attend</h3>
+                        <p>Elle est gardée 15 minutes après l'heure prévue.</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span data-lucide="map-pin" class="info-icone"></span>
+                    <div>
+                        <h3>Adresse</h3>
+                        <p>Rue du Lac 24, 1400 Yverdon-les-Bains</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Photo de la terrasse -->
+            <img
+                class="photo-terrasse"
+                src="../Pages_HTML/images/terrase.jpg"
+                alt="Terrasse du restaurant Bella Vita">
+        </div>
+
+        <!-- Colonne de droite -->
+        <section class="formulaire-reservation">
+
+            <h2>Votre réservation</h2>
+            <p>Remplissez le formulaire, cela prend moins d'une minute.</p>
+
+            <!-- Je crée le formulaire -->
+            <form id="formulaire">
+
+                <!-- Nom et prénom -->
+                <div class="champ">
+                    <label for="nom">Nom et prénom *</label>
+                    <div class="champ-avec-icone">
+                        <i data-lucide="users-round" class="icone-champ"></i>
+                        <input
+                        type="text"
+                        id="nom"
+                        name="nom"
+                        placeholder="Ex. Zerda Lilibeth" 
+                        required>
+                        
+                    </div>
+                </div>
+
+                <!-- E-mail -->
+                <div class="champ">
+                    <label for="email">E-mail *</label>
+                    <div class="champ-avec-icone">
+                        <i data-lucide="mail" class="icone-champ"></i>
+                        <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="nom@exemple.ch"
+                        required>
+                    </div>
+                </div>
+
+                <!-- Téléphone -->
+                <div class="champ">
+                    <label for="telephone">Téléphone *</label>
+                    <div class="champ-avec-icone">
+                        <i data-lucide="phone" class="icone-champ"></i>
+                        <input
+                        type="tel"
+                        id="telephone"
+                        name="telephone"
+                        placeholder="+41 79 000 00 00"
+                        required>
+                    </div>
+                </div>
+
+
+<!-- Je crée le champ de date -->
+<div class="champ">
+    <label for="date">Date *</label>
+
+    <div class="champ-avec-icone champ-date">
+        <!-- Icône calendrier à gauche -->
+        <i data-lucide="calendar-days" class="icone-champ"></i>
+
+        <!-- Texte visible avant la sélection -->
+        <span id="texte-date">Choisir une date</span>
+
+        <!-- Champ de date réel -->
+        <input type="date" id="date" name="date" required>
+
+        <!-- Flèche à droite -->
+        <i data-lucide="chevron-down" class="fleche-date"></i>
+    </div>
+</div>
+
+
+                
+                <!-- Heure -->
+                <div class="champ">
+                    <label for="heure">Heure *</label>
+
+                    <div class="champ-avec-icone">
+                        <!-- Icône de l'horloge -->
+                        <i data-lucide="clock-3" class="icone-champ"></i>
+
+                        <!-- Les heures seront ajoutées avec JavaScript -->
+                        <select id="heure" name="heure" required>
+                            <option value="">Choisir une heure</option>
+                        </select>
+                    </div>
+                </div>
+
+
+                <!-- Nombre de personnes -->
+                <div class="champ">
+                    <label for="personnes">Nombre de personnes *</label>
+                    <div class="champ-avec-icone">
+                        <i data-lucide="users-round" class="icone-champ"></i>
+                        <select id="personnes" name="personnes" required>
+                        <option value="">Choisir le nombre</option>
+                        <option value="1">1 personne</option>
+                        <option value="2">2 personnes</option>
+                        <option value="3">3 personnes</option>
+                        <option value="4">4 personnes</option>
+                        <option value="5">5 personnes</option>
+                        <option value="6">6 personnes</option>
+                    </select>
+                    </div>
+                </div>
+
+                <!-- Bouton de confirmation -->
+                <button type="submit">
+                    CONFIRMER LA RÉSERVATION →
+                </button>
+
+            </form>
+
+            <p class="note-reservation">
+                Simulation pédagogique : aucune donnée n'est enregistrée ni envoyée.
+            </p>
+
+        </section>
+
+    </main>
+
+
+<!-- Confirmation de la réservation -->
+<section id="confirmation" class="confirmation" hidden>
+
+    <div class="confirmation-icone">
+        <i data-lucide="check-circle-2"></i>
+    </div>
+
+    <p class="confirmation-surtitre">RÉSERVATION CONFIRMÉE</p>
+
+    <h2 id="message-confirmation">Merci, à très bientôt !</h2>
+
+    <p>Votre demande de réservation a été simulée avec succès.</p>
+
+    <!-- Récapitulatif de la réservation -->
+    <div class="recapitulatif">
+        <p><strong>Date :</strong> <span id="recap-date"></span></p>
+        <p><strong>Heure :</strong> <span id="recap-heure"></span></p>
+        <p><strong>Convives :</strong> <span id="recap-personnes"></span></p>
+        <p><strong>Au nom de :</strong> <span id="recap-nom"></span></p>
+        <p><strong>E-mail :</strong> <span id="recap-email"></span></p>
+    </div>
+
+    <p class="note-confirmation">
+        Simulation pédagogique : aucune réservation réelle n'a été enregistrée
+        et aucun e-mail n'a été envoyé.
+    </p>
+
+    <div class="confirmation-boutons">
+        <a href="Page_d'accueil.html">Retour à l'accueil</a>
+        <a href="Page_menu.html">Découvrir la carte</a>
+        <button type="button" id="modifier-reservation">
+            Modifier la réservation
+        </button>
+    </div>
+
+</section>
+
+
+    <!-- Pied de page -->
+    
+<!-- Pied de page du restaurant -->
+<footer class="pied-page">
+
+    <div class="footer-contenu">
+
+        <!-- Présentation du restaurant -->
+        <div class="footer-colonne footer-presentation">
+            <h2>BELLA VITA</h2>
+            <p class="footer-sous-titre">RISTORANTE ITALIANO</p>
+
+            <p>
+                Une cuisine italienne de saison, préparée
+                chaque jour avec des produits frais
+                et des recettes de famille.
+            </p>
+
+            <!-- Réseaux sociaux -->
+            <div class="reseaux-sociaux">
+                <a href="#" aria-label="Instagram">
+                    <i data-lucide="instagram"></i>
+                </a>
+
+                <a href="#" aria-label="Facebook">
+                    <i data-lucide="facebook"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="footer-colonne">
+            <h3>NAVIGATION</h3>
+
+            <a href="Page_d'accueil.html">Accueil</a>
+            <a href="Page_menu.html">La carte</a>
+            <a href="Page_réservation.html">Réservation</a>
+            <a href="Page_commande.html">Commander</a>
+            <a href="Page_equipe.html">Notre équipe</a>
+            <a href="Page_contact.html">Contact</a>
+        </div>
+
+        <!-- Horaires -->
+        <div class="footer-colonne">
+            <h3>HORAIRES</h3>
+
+            <p class="jour">Mardi – Vendredi</p>
+            <p>11h30 – 14h00 · 18h30 – 22h30</p>
+
+            <p class="jour">Samedi – Dimanche</p>
+            <p>12h00 – 22h30 (service continu)</p>
+
+            <p class="jour">Lundi : fermé</p>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-colonne">
+            <h3>CONTACT</h3>
+
+            <div class="footer-contact">
+                <i data-lucide="map-pin"></i>
+                <span>Rue du Lac 24<br>1400 Yverdon-les-Bains</span>
+            </div>
+
+            <div class="footer-contact">
+                <i data-lucide="phone"></i>
+                <span>+41 24 123 45 67</span>
+            </div>
+
+            <div class="footer-contact">
+                <i data-lucide="mail"></i>
+                <span>bonjour@bellavita-ristorante.ch</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Ligne et informations en bas -->
+    <div class="footer-bas">
+        <p>© 2026 Bella Vita – Ristorante Italiano · Projet scolaire ICT-426</p>
+        <p>Site de démonstration : aucune réservation ni commande réelle</p>
+    </div>
+
+</footer>
+
+
+    <!-- Je charge les icônes Lucide -->
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<script>
+    lucide.createIcons();
+</script>
+
+<!-- Je charge le JavaScript de réservation -->
+<script src="../Page_JS/reservation.js"></script>
+
+</body>
+
+
+</html>
