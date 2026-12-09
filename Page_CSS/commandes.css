@@ -248,6 +248,7 @@ body {
     width:30%; 
     background-color: #243C32;
     color:white;
+    font-family: DM Sans;
     font-size: small;
     max-height: 300px;
 }
@@ -262,8 +263,11 @@ body {
 
 .articles{
     display:flex;
-     flex-direction: row;
-      width:600px;
+    flex-direction: row;
+    width:600px;
+    border-style : solid;
+    border-color: white;
+    border-bottom: 1px solid #E2D6C2;
 }
 
 h1 {
