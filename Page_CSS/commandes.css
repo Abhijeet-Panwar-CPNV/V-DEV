@@ -223,10 +223,16 @@ body {
 }
 
 #title{
-    background-image: url(image_commande.png) ;
-    filter:brightness(50%);
+     background:
+        /* top, transparent black, faked with gradient */ 
+        linear-gradient(
+          rgba(0, 0, 0, 0.504), 
+          rgba(3, 3, 3, 0.504)
+        ),
+        /* bottom, image */
+        url(image_commande.png);
     width: 100%;
-    height:200px;
+    height:300px;
     flex: content;
     align-items: center;
 
@@ -251,7 +257,7 @@ body {
     font-family: "DM Sans";
     font-size: 16px;
     font-weight: lighter;
-    max-height: 300px;
+    max-height: 500px;
 }
 
 #recap div{
@@ -269,6 +275,7 @@ body {
     border-style : solid;
     border-color: white;
     border-bottom: 1px solid #E2D6C2;
+    padding: 2%;
 }
 
 h1 {
