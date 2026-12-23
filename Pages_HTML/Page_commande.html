@@ -60,7 +60,7 @@ Page des commandes et des paniers
  </header>
 
 
-    <div id="title">
+    <div id="title" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
         <div class="comm">
             <span class="line"></span>
             <span>Commande en ligne</span>
@@ -73,16 +73,16 @@ Page des commandes et des paniers
     <div style="display: flex;">
         <section id="panier">
             <div class="articles">
-                <h3>Votre panier (3 articles)</h3>
-                <i class="fa-solid fa-trash-can delete" style ="align-self: center; margin-left: 45%;"></i>
+                <h3 style="font-family: Cormorant Garamond; font-size: 32px; font-weight: medium; width:50%">Votre panier (3 articles)</h3>
+                <i class="fa-solid fa-trash-can delete" style ="align-self: center; margin-left: 30%;"></i>
                 <p class="delete" style="align-self: center; margin-left: 5px;">Vider le panier</p>
             </div>
 
             <div class="articles">
                 <img src="pizza.png" style="height:5%;max-height: 100px; border-radius: 15%;"></img>
-                <div>
-                    <h4 style="width: 200px;">Pizza Margherita DOP</h4>
-                    <p style="width: 200px;">CHF 19.00 / pièce</p>
+                <div style="padding-left: 5px;">
+                    <h4 style="width: 200px; font-family: Coromant Garamond; font-size: 20px; font-weight: lighter; margin-bottom: 0px;">Pizza Margherita DOP</h4>
+                    <p style="width: 200px; font-family: DM Sans; font-size: 12px; color: #6E6A60">CHF 19.00 / pièce</p>
                 </div>
                 <div style="display: flex; align-items: center;">
                     <button class="button">
@@ -99,9 +99,9 @@ Page des commandes et des paniers
 
             <div class="articles">
                 <img src="pasta.png" style="height:5%;max-height: 100px; border-radius: 15%;"></img>
-                <div>
-                    <h4 style="width: 200px;">Spaghetti alla carbonara</h4>
-                    <p style="width: 200px;">CHF 24.00 / pièce</p>
+                <div style="padding-left: 5px;">
+                    <h4 style="width: 200px; font-family: Coromant Garamond; font-size: 20px; font-weight: lighter; margin-bottom: 0px;">Spaghetti alla carbonara</h4>
+                    <p style="width: 200px; font-family: DM Sans; font-size: 12px; color: #6E6A60"">CHF 24.00 / pièce</p>
                 </div>
                 <div style="display: flex; align-items: center;">
                     <button class="button">
@@ -117,9 +117,9 @@ Page des commandes et des paniers
 
             <div class="articles">
                 <img src="tiramisu.png" style="height:5%;max-height: 100px; border-radius: 15%;"></img>
-                <div>
-                    <h4 style="width: 200px;">Tiramisù dela casa</h4>
-                    <p style="width: 200px;">CHF 11.00 / pièce</p>
+                <div style="padding-left: 5px;">
+                    <h4 style="width: 200px; font-family: Coromant Garamond; font-size: 20px; font-weight: lighter; margin-bottom: 0px;">Tiramisù dela casa</h4>
+                    <p style="width: 200px; font-family: DM Sans; font-size: 12px; color: #6E6A60"">CHF 11.00 / pièce</p>
                 </div>
                 <div style="display: flex; align-items: center;">
                     <button class="button">
@@ -135,7 +135,7 @@ Page des commandes et des paniers
             <p>Ajouter d'autres plats <i class="fa-solid fa-arrow-right"></i></p>
         </section>
 
-        <section id="recap">
+        <section id="recap" style="height: 400px;">
             <h3 style="font-family: Cormorant Garamond; font-size: 32px; font-weight: lighter; margin-top: 2%;margin-bottom: 2%;">Récapitulatif</h3>
             <div style="display: flex;">
                 <p style="width: 70%;">Sous-total (3 articles)</p>
